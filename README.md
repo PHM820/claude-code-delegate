@@ -73,6 +73,13 @@ Windows는 `%USERPROFILE%\.claude\skills\`, macOS/Linux는 `~/.claude/skills/`.
 프로젝트에 `verify.cmd`/`smoke.cmd`를 자동으로 만들어줘서 항상 1단계로 판정할 수 있지만,
 **필수 의존은 아니다** — harness 없이도 이 파이프라인은 2·3단계로 동작한다.
 
+## 함께 쓰면 좋은 것 — phm-planning (선택)
+
+[phm-planning](https://github.com/PHM820/planning-skill)과는 서로 보완하는 관계라 같이 설치해도 된다.
+- **역할:** phm-planning은 "무엇을 왜"(목적·계획), 이 파이프라인은 "어떻게 나눠 실행·검증"을 맡는다.
+- **연결:** 마일스톤 경계나 중요한 새 사실이 나왔을 때 관리자가 목적을 점검하고, 기획 수준 문제면 `/phm-planning revise`로 재기획한다. 작업자에게는 상위 목적과의 관계를 전달한다. 재기획 후에는 `PLAN.md`(원본)와 `plan.md`·backlog를 함께 갱신한다 (`skills/delegate-all/SKILL.md` 4-3·7장).
+- **필수 의존은 아니다.** 없으면 기존 방식 그대로 동작한다. 같이 돌려 본 효과는 아직 검증 전이다.
+
 ## 요구사항
 
 - git이 필요하다(worktree 격리를 씀). git 없는 프로젝트에서는 격리 없이 순차 실행한다.
